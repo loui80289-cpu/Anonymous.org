@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Анонимный сайт</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#7f0a0a">
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Анонимная доска</h1>
+      <p class="subtitle">Свободно публикуй — ответственность на вас. Добро пожаловать!</p>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal visible">
+    <div class="modal-card">
+      <h2>Введите, пожалуйста, ваш username</h2>
+      <input id="usernameInput" placeholder="Ваш username" autocomplete="off">
+      <input id="passwordInput" type="password" placeholder="Пароль (необязательно)">
+
+      <div class="modal-actions">
+        <button id="loginBtn" class="btn primary">Войти</button>
+        <button id="anonBtn" class="btn">Войти анонимно</button>
+      </div>
+
+      <div class="agree-row">
+        <span>Вы соглашаетесь с нашими </span>
+        <button id="openRules" class="link-like">правилами</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modal rules-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Правила и отказ от ответственности</h3>
+        <button id="closeRules" class="close">Закрыть</button>
+      </div>
+      <div class="modal-body">
+        <p>Здравствуйте. Мы не несем ответственность за вас и что происходит на сайте. Вы берете всю ответственность за то, что вы делаете и что вы выкладываете на этот сайт. Мы не держим за вас никакой ответственности. Вы берете всю ответственность на себя. Удачи вам.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="app-header">
+      <div class="left-group">
+        <div class="window-dots">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <nav class="tabs">
+          <button class="tab-btn active" data-tab="read">Читать</button>
+          <button class="tab-btn" data-tab="post">Выложить</button>
+          <button class="tab-btn" data-tab="about">Создатель</button>
+        </nav>
+      </div>
+
+      <div class="center-group">
+        <div class="search-wrap">
+          <input id="searchInput" placeholder="Поиск по постам...">
+          <button id="searchClear" class="btn">Очистить</button>
+        </div>
+      </div>
+
+      <div class="right-group">
+        <div class="user-info">Вы вошли как: <span id="currentUser"></span></div>
+        <button id="notifBtn" class="icon-btn" title="Уведомления">🔔</button>
+        <button id="profileBtn" class="icon-btn" title="Профиль">👤</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="panel stats">
+          <h4>Статистика</h4>
+          <div>Постов: <span id="statPosts">0</span></div>
+          <div>Комментариев: <span id="statComments">0</span></div>
+          <div>Уникальных пользователей: <span id="statUsers">0</span></div>
+        </div>
+
+        <!-- filters removed as requested -->
+
+        <div class="panel about-small">
+          <h4>О сайте</h4>
+          <p>Anonymous.net — простая анонимная доска. Ответственность за контент несёт пользователь.</p>
+        </div>
+        <div class="panel recycle">
+          <h4>Корзина</h4>
+          <div>Удалённых: <span id="recycleCount">0</span></div>
+          <div style="margin-top:8px">
+            <button id="openRecycle" class="btn">Открыть корзину</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section id="read" class="tab-section">
+          <div id="postsContainer" class="posts"></div>
+        </section>
+
+        <section id="post" class="tab-section hidden">
+          <div class="post-card">
+            <label>Ваш юзернейм</label>
+            <input id="postUser" placeholder="username">
+            <label>Пост</label>
+            <textarea id="postText" rows="6" placeholder="Напишите пост..."></textarea>
+            <button id="publishBtn" class="btn primary">Выложить</button>
+          </div>
+        </section>
+
+        <section id="about" class="tab-section hidden">
+          <div class="about-card">
+            <h3>Создатель</h3>
+            <div style="margin-top:12px">
+              <button id="creatorRead" class="btn creator-read">Читать</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <button id="fab" class="fab" title="Выложить">+</button>
+
+  <!-- Creator modal -->
+  <div id="creatorModal" class="modal creator-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Создатель</h3>
+        <button id="closeCreator" class="close">Закрыть</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:#fff; font-size:16px;">Создатель: <strong>@darruz</strong></p>
+        <p style="color:var(--muted); margin-top:8px;">Нажмите «Закрыть» сверху, чтобы выйти.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post view modal -->
+  <div id="postModal" class="modal post-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="postModalAuthor">Автор</h3>
+        <button id="closePostModal" class="close">Закрыть</button>
+      </div>
+      <div class="modal-body" id="postModalBody">
+        <div id="postModalContent" style="color:#fff; white-space:pre-wrap;">Текст поста</div>
+        <div id="postModalComments" class="modal-comments" style="margin-top:14px">
+          <!-- comments will be rendered here -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="comment-input-wrap">
+          <input id="postModalComment" placeholder="Написать комментарий...">
+          <button id="postModalSend" class="btn post-send">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div id="deleteConfirmModal" class="modal confirm-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Подтверждение удаления</h3>
+        <button id="closeDeleteConfirm" class="close">Закрыть</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:#fff; font-size:16px;">Вы точно хотите удалить этот пост?</p>
+      </div>
+      <div class="modal-footer" style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+        <button id="deleteCancel" class="btn confirm-no">Нет</button>
+        <button id="deleteConfirm" class="btn confirm-yes">Да</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recycle bin modal -->
+  <div id="recycleModal" class="modal recycle-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Корзина</h3>
+        <button id="closeRecycle" class="close">Закрыть</button>
+      </div>
+      <div class="modal-body" id="recycleBody">
+        <!-- deleted posts list -->
+      </div>
+      <div class="modal-footer" style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button id="clearRecycle" class="btn">Очистить корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
